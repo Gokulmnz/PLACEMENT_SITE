@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepForge | DSA Interview Prep Platform</title>
+  <meta name="description" content="Ace your DSA interviews with PrepForge — 455 problems, 19 topics, embedded video sessions, XP system, and spaced repetition.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="noise"></div>
+  <div class="grid-bg"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">PF</div>
+      <div>
+        <h1>PrepForge</h1>
+        <p>DSA + Interview Mission Control</p>
+      </div>
+    </div>
+    <div class="topbar-right" id="authControls"></div>
+  </header>
+
+  <main>
+    <!-- Auth View -->
+    <section id="authView" class="panel active"></section>
+
+    <!-- App View (shown after login) -->
+    <section id="appView" class="hidden">
+      <nav class="main-nav">
+        <button class="nav-btn active" data-tab="dashboard">🏠 Dashboard</button>
+        <button class="nav-btn" data-tab="dsa">💻 DSA Sheet</button>
+        <button class="nav-btn" data-tab="interview">🎙️ Interview Prep</button>
+        <button class="nav-btn" data-tab="notes">📝 Notes Center</button>
+        <button class="nav-btn" data-tab="gamification">🏆 XP & Badges</button>
+      </nav>
+
+      <section id="dashboard" class="tab active"></section>
+      <section id="dsa" class="tab"></section>
+      <section id="interview" class="tab"></section>
+      <section id="notes" class="tab"></section>
+      <section id="gamification" class="tab"></section>
+    </section>
+  </main>
+
+  <!-- Notes Drawer -->
+  <div id="drawerOverlay" class="drawer-overlay hidden"></div>
+  <aside id="notesDrawer" class="drawer"></aside>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Insight</h3>
+        <button id="closeModal" class="ghost-btn">✕ Close</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- SVG Defs for gradients -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e8ff5a"/>
+        <stop offset="100%" stop-color="#4ade80"/>
+      </linearGradient>
+      <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e8ff5a"/>
+        <stop offset="100%" stop-color="#fb923c"/>
+      </linearGradient>
+      <linearGradient id="ringGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#60a5fa"/>
+        <stop offset="100%" stop-color="#a78bfa"/>
+      </linearGradient>
+      <linearGradient id="ringGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4ade80"/>
+        <stop offset="100%" stop-color="#22d3ee"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Supabase JS CDN (loaded first) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="data.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+  <script>
+    // Unregister old service workers to clear stale cache
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
+      caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+    }
+  </script>
+</body>
+</html>

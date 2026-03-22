@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Interview Prep Platform — Master Build Prompt</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06060a; --bg2: #0d0d14; --bg3: #13131e; --card: #111118; --border: #1e1e2e;
+  --y: #e8ff5a; --o: #fb923c; --b: #60a5fa; --g: #4ade80; --p: #a78bfa; --r: #f87171;
+  --text: #f0f0f8; --muted: #6b6b8a; --font: 'Space Grotesk',sans-serif; --mono: 'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7;overflow-x:hidden}
+.noise{position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(232,255,90,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(232,255,90,.025) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;z-index:0}
+
+/* ─── HERO ─── */
+.hero{position:relative;z-index:1;padding:80px 24px 60px;text-align:center;max-width:900px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,255,90,.08);border:1px solid rgba(232,255,90,.2);color:var(--y);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:32px}
+.hero-dot{width:7px;height:7px;background:var(--y);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero h1{font-size:clamp(36px,7vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:20px}
+.hero h1 .y{color:var(--y)} .hero h1 .o{color:var(--o)}
+.hero-sub{font-size:clamp(15px,2.5vw,19px);color:var(--muted);max-width:640px;margin:0 auto 40px;line-height:1.6}
+.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:0}
+.hero-stat{text-align:center}.hero-stat-val{font-size:28px;font-weight:700;color:var(--y)}
+.hero-stat-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ─── MAIN CONTENT ─── */
+.content{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 24px 80px}
+
+/* ─── SECTION ─── */
+.section{margin-bottom:48px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.section-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.section-title{font-size:22px;font-weight:700}
+.section-subtitle{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* ─── CARDS ─── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:16px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:16px}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.mini-card h4{font-size:14px;font-weight:600;color:var(--y);margin-bottom:8px}
+.mini-card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ─── CODE BLOCKS ─── */
+pre{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--y);border-radius:10px;padding:20px;font-family:var(--mono);font-size:13px;overflow-x:auto;line-height:1.7;color:#c9d1d9;margin:16px 0}
+pre .kw{color:var(--p)} pre .str{color:var(--g)} pre .cmt{color:var(--muted)} pre .fn{color:var(--b)} pre .num{color:var(--o)}
+code{font-family:var(--mono);font-size:13px;background:rgba(255,255,255,.06);padding:2px 7px;border-radius:4px;color:var(--y)}
+
+/* ─── TABLE ─── */
+.table-wrap{overflow-x:auto;margin:16px 0;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg2);padding:12px 16px;text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+td{padding:12px 16px;font-size:14px;border-bottom:1px solid rgba(30,30,46,.5)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+/* ─── FEATURE CARDS ─── */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;transition:border-color .2s}
+.feature-card:hover{border-color:rgba(232,255,90,.25)}
+.fc-icon{font-size:24px;margin-bottom:12px}
+.fc-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px}
+.fc-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ─── PHASE CARDS ─── */
+.phase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.phase-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.phase-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:12px}
+.ph1{background:rgba(232,255,90,.1);color:var(--y)} .ph2{background:rgba(96,165,250,.1);color:var(--b)}
+.ph3{background:rgba(251,146,60,.1);color:var(--o)} .ph4{background:rgba(167,139,250,.1);color:var(--p)}
+.phase-card h4{font-size:14px;font-weight:600;margin-bottom:8px}
+.phase-card ul{list-style:none;padding:0}.phase-card li{font-size:13px;color:var(--muted);padding:3px 0;display:flex;gap:7px;align-items:flex-start}
+.phase-card li::before{content:"→";color:var(--y);flex-shrink:0;font-size:12px;margin-top:2px}
+
+/* ─── BADGE LIST ─── */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.badge-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.badge-emoji{font-size:20px;flex-shrink:0}
+.badge-name{font-size:14px;font-weight:600;color:var(--text)}
+.badge-desc{font-size:12px;color:var(--muted)}
+
+/* ─── XP TABLE ─── */
+.xp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xp-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.xp-action{font-size:13px;color:var(--text)}
+.xp-value{font-size:14px;font-weight:700;color:var(--y)}
+
+/* ─── SCHEMA BOX ─── */
+.schema-table{margin:12px 0}
+.schema-table .field{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(30,30,46,.5);font-size:13px}
+.schema-table .field:last-child{border-bottom:none}
+.field-name{font-family:var(--mono);color:var(--b);min-width:180px;flex-shrink:0}
+.field-type{color:var(--o);min-width:80px;flex-shrink:0}
+.field-desc{color:var(--muted)}
+
+/* ─── CHECKLIST ─── */
+.checklist{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:580px){.checklist{grid-template-columns:1fr}}
+.checklist li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:10px 14px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.checklist li::before{content:"□";color:var(--muted);font-size:16px}
+
+/* ─── CALLOUT ─── */
+.callout{border-radius:12px;padding:18px 20px;margin:20px 0;display:flex;gap:14px}
+.callout.y{background:rgba(232,255,90,.06);border:1px solid rgba(232,255,90,.2)}
+.callout.b{background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.2)}
+.callout.o{background:rgba(251,146,60,.06);border:1px solid rgba(251,146,60,.2)}
+.callout.g{background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2)}
+.callout-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.callout-text{font-size:14px;line-height:1.7;color:#ccc}
+.callout-text strong{color:var(--text)}
+
+/* ─── NAV ─── */
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(6,6,10,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.sticky-nav::-webkit-scrollbar{display:none}
+.nav-btn{background:none;border:none;color:var(--muted);font-family:var(--font);font-size:13px;font-weight:500;padding:14px 12px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
+.nav-btn:hover{color:var(--text)}
+.nav-btn.active{color:var(--y);border-bottom-color:var(--y)}
+
+/* ─── MISC ─── */
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:100px;margin:2px}
+.tag-y{background:rgba(232,255,90,.1);color:var(--y)} .tag-b{background:rgba(96,165,250,.1);color:var(--b)}
+.tag-g{background:rgba(74,222,128,.1);color:var(--g)} .tag-o{background:rgba(251,146,60,.1);color:var(--o)}
+.tag-p{background:rgba(167,139,250,.1);color:var(--p)} .tag-r{background:rgba(248,113,113,.1);color:var(--r)}
+
+h3{font-size:16px;font-weight:700;margin:24px 0 12px;color:var(--text)}
+h3:first-child{margin-top:0}
+p{font-size:14px;color:#ccc;line-height:1.8;margin-bottom:12px}
+ul{padding-left:18px;margin-bottom:12px}
+li{font-size:14px;color:#ccc;margin-bottom:5px}
+strong{color:var(--text)}
+
+.divider{border:none;border-top:1px solid var(--border);margin:48px 0}
+
+@media(max-width:600px){
+  .hero{padding:48px 16px 40px}
+  .content{padding:0 16px 60px}
+  .xp-grid{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="grid"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><div class="hero-dot"></div>Master Build Document v1.0</div>
+  <h1>DSA <span class="y">Interview Prep</span><br><span class="o">Platform</span></h1>
+  <p class="hero-sub">A complete, structured specification to build your full-stack Striver DSA + Interview Prep platform — with every feature, schema, and implementation detail.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val">455</div><div class="hero-stat-lbl">DSA Problems</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">19</div><div class="hero-stat-lbl">DSA Topics</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">200+</div><div class="hero-stat-lbl">Interview Qs</div></div>
+    <div class="hero-stat"><div class="hero-stat-val">10</div><div class="hero-stat-lbl">Power Features</div></div>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav" id="nav">
+  <button class="nav-btn active" onclick="scrollTo('stack')">🏗️ Stack</button>
+  <button class="nav-btn" onclick="scrollTo('schema')">🗃️ Schema</button>
+  <button class="nav-btn" onclick="scrollTo('pages')">📱 Pages</button>
+  <button class="nav-btn" onclick="scrollTo('dsa')">💻 DSA Sheet</button>
+  <button class="nav-btn" onclick="scrollTo('interview')">🎙️ Interview</button>
+  <button class="nav-btn" onclick="scrollTo('gamification')">🏆 XP & Streaks</button>
+  <button class="nav-btn" onclick="scrollTo('features')">✨ Extra Features</button>
+  <button class="nav-btn" onclick="scrollTo('schema-sql')">🗄️ SQL</button>
+  <button class="nav-btn" onclick="scrollTo('phases')">🚀 Build Phases</button>
+  <button class="nav-btn" onclick="scrollTo('checklist')">✅ Checklist</button>
+</nav>
+
+<div class="content">
+
+<!-- ══ TECH STACK ══ -->
+<div class="section" id="stack">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(232,255,90,.1);border:1px solid rgba(232,255,90,.2)">🏗️</div>
+    <div><div class="section-title">Tech Stack</div><div class="section-subtitle">Everything you need, zero bloat</div></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="mini-card"><h4>Frontend</h4><p>Vanilla HTML/CSS/JS — Single-page app with hash-based routing. No framework needed. Fast, lightweight, easy to deploy.</p></div>
+    <div class="mini-card"><h4>Database & Auth</h4><p>Supabase — PostgreSQL + Row Level Security + Auth (email + Google OAuth) + Realtime subscriptions.</p></div>
+    <div class="mini-card"><h4>File Storage</h4><p>Supabase Storage — User notes (PDFs, images, docs) stored per user folder. Signed URLs for secure access.</p></div>
+    <div class="mini-card"><h4>Video Player</h4><p>YouTube IFrame API — Striver's sessions play <em>inside</em> your site. No redirect. Progress auto-saves every 10s.</p></div>
+    <div class="mini-card"><h4>AI Layer</h4><p>Claude API (claude-sonnet-4-20250514) — Problem explanations, hint system, mock interview, weekly insights.</p></div>
+    <div class="mini-card"><h4>Fonts & Icons</h4><p>Space Grotesk (display) + JetBrains Mono (code). Lucide Icons via CDN. No extra dependencies.</p></div>
+  </div>
+
+  <div class="callout y">
+    <div class="callout-icon">💡</div>
+    <div class="callout-text"><strong>Why Supabase?</strong> Free tier is generous (500MB DB, 1GB storage, 50MB file uploads). Auth, real-time, RLS all built in. Perfect for a student project that can scale.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ SUPABASE SCHEMA ══ -->
+<div class="section" id="schema">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2)">🗃️</div>
+    <div><div class="section-title">Database Schema</div><div class="section-subtitle">9 tables covering every user action</div></div>
+  </div>
+
+  <div class="card">
+    <h3>profiles — Extended user data</h3>
+    <div class="schema-table">
+      <div class="field"><span class="field-name">id</span><span class="field-type">UUID</span><span class="field-desc">References auth.users(id)</span></div>
+      <div class="field"><span class="field-name">username</span><span class="field-type">TEXT</span><span class="field-desc">Unique display name</span></div>
+      <div class="field"><span class="field-name">target_company</span><span class="field-type">TEXT</span><span class="field-desc">'Google', 'Amazon', 'Startup'…</span></div>
+      <div class="field"><span class="field-name">daily_goal_minutes</span><span class="field-type">INT</span><span class="field-desc">Default 60. User sets in onboarding.</span></div>
+      <div class="field"><span class="field-name">current_streak</span><span class="field-type">INT</span><span class="field-desc">Days in current active streak</span></div>
+      <div class="field"><span class="field-name">longest_streak</span><span class="field-type">INT</span><span class="field-desc">All-time personal best streak</span></div>
+      <div class="field"><span class="field-name">xp_points</span><span class="field-type">INT</span><span class="field-desc">Total XP earned lifetime</span></div>
+      <div class="field"><span class="field-name">level</span><span class="field-type">INT</span><span class="field-desc">1–6. Computed from XP thresholds.</span></div>
+      <div class="field"><span class="field-name">last_active_date</span><span class="field-type">DATE</span><span class="field-desc">Used for streak calculation</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>dsa_progress — Per-problem tracking</h3>
+    <div class="schema-table">
+      <div class="field"><span class="field-name">user_id + section_id + problem_name</span><span class="field-type">UNIQUE</span><span class="field-desc">Composite key per problem per user</span></div>
+      <div class="field"><span class="field-name">status</span><span class="field-type">TEXT</span><span class="field-desc">'unseen' | 'attempted' | 'solved' | 'revised'</span></div>
+      <div class="field"><span class="field-name">confidence</span><span class="field-type">INT 1-5</span><span class="field-desc">Self-rated star confidence after solving</span></div>
+      <div class="field"><span class="field-name">attempt_count</span><span class="field-type">INT</span><span class="field-desc">How many times user has attempted</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>watch_sessions — Video progress</h3>
+    <div class="schema-table">
+      <div class="field"><span class="field-name">video_id</span><span class="field-type">TEXT</span><span class="field-desc">YouTube video ID (e.g., 'w_KEocd__20')</span></div>
+      <div class="field"><span class="field-name">watched</span><span class="field-type">BOOLEAN</span><span class="field-desc">True when ≥90% watched OR manually marked</span></div>
+      <div class="field"><span class="field-name">watch_percentage</span><span class="field-type">INT 0-100</span><span class="field-desc">Auto-saved every 10 seconds via IFrame API</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>notes — User notes + uploaded files</h3>
+    <div class="schema-table">
+      <div class="field"><span class="field-name">note_type</span><span class="field-type">TEXT</span><span class="field-desc">'text' | 'file' | 'image'</span></div>
+      <div class="field"><span class="field-name">content</span><span class="field-type">TEXT</span><span class="field-desc">Markdown/rich text for text notes</span></div>
+      <div class="field"><span class="field-name">file_url</span><span class="field-type">TEXT</span><span class="field-desc">Supabase Storage signed URL for uploaded files</span></div>
+      <div class="field"><span class="field-name">tags</span><span class="field-type">TEXT[]</span><span class="field-desc">['#formula', '#trick', '#edge-case']</span></div>
+      <div class="field"><span class="field-name">is_pinned</span><span class="field-type">BOOLEAN</span><span class="field-desc">Pinned notes show at top of Notes Center</span></div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="mini-card"><h4>revision_schedule</h4><p>SM-2 spaced repetition. Stores <code>next_revision_date</code>, <code>ease_factor</code>, <code>interval_days</code> per item.</p></div>
+    <div class="mini-card"><h4>streak_log</h4><p>One row per user per day. Stores problems solved, videos watched, XP earned. Powers the heatmap calendar.</p></div>
+    <div class="mini-card"><h4>interview_progress</h4><p>Per-question tracking for CN, OS, DBMS, etc. Status: unseen → read → understood → can_explain.</p></div>
+    <div class="mini-card"><h4>achievements</h4><p>Badge IDs earned by user with timestamps. Check on each action if new badge criteria met.</p></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ PAGES ══ -->
+<div class="section" id="pages">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2)">📱</div>
+    <div><div class="section-title">Pages & Screens</div><div class="section-subtitle">Every screen your app needs</div></div>
+  </div>
+
+  <div class="card">
+    <h3>🔐 Auth + Onboarding</h3>
+    <p>Login/Register with email or Google OAuth (Supabase Auth). On first login, show 3-step onboarding wizard:</p>
+    <ul>
+      <li><strong>Step 1</strong> — "What's your target?" → Company chips: Google, Amazon, Flipkart, Microsoft, Startup</li>
+      <li><strong>Step 2</strong> — "What's your role?" → SDE1, SDE2, Intern, FAANG dream</li>
+      <li><strong>Step 3</strong> — "Daily commitment?" → Slider: 30 min / 1 hr / 2 hr / 3+ hr</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🏠 Dashboard (Home)</h3>
+    <ul>
+      <li><strong>Daily Mission Card</strong> — Motivational quote + 3 daily goals with progress rings (Watch sessions / Solve problems / Revise items)</li>
+      <li><strong>Streak Banner</strong> — 🔥 N-day streak, pulsing fire animation. Red warning when &lt;2 hours remain</li>
+      <li><strong>Heatmap Calendar</strong> — 52 weeks × 7 days, GitHub-style, color intensity = activity</li>
+      <li><strong>Due for Revision</strong> — Problems scheduled by SM-2 spaced repetition for today</li>
+      <li><strong>Progress Donut</strong> — DSA Sheet completion by section, animated SVG</li>
+      <li><strong>LeetCode Bridge</strong> — Problem of the day, encourages external practice</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>💻 DSA Sheet (Main Tab)</h3>
+    <p>Sidebar with 19 topic nav items (progress ring per topic) + main content area:</p>
+    <ul>
+      <li><strong>Sessions Panel (TOP)</strong> — Each video as a card with progress bar, Watch button, Mark Watched, My Notes</li>
+      <li><strong>Embedded Video Player</strong> — YouTube IFrame, NO redirect. Custom overlay: speed controls (0.75x–2x), theater mode, auto-saves watch % every 10s, auto-marks watched at 90%</li>
+      <li><strong>Problems List (BELOW video)</strong> — Checkbox cycles: unseen→attempted→solved→revised. Confidence stars. LeetCode/GFG links. AI Explain. +Notes.</li>
+      <li><strong>Notes Slide-in Panel</strong> — Rich text editor + file upload per problem. Tags. Pin notes.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📝 Notes Center</h3>
+    <p>Centralized view of all notes across all topics:</p>
+    <ul>
+      <li>Grid/list toggle, filter by topic/type/tags/pinned</li>
+      <li>Full-text search across all notes</li>
+      <li>Drag & drop PDF/image upload → Supabase Storage</li>
+      <li>PDF preview inline (PDF.js), image lightbox</li>
+      <li>Download + share link generation</li>
+      <li>Markdown editor with live preview + code syntax highlighting</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ DSA SHEET ══ -->
+<div class="section" id="dsa">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(232,255,90,.1);border:1px solid rgba(232,255,90,.2)">🔥</div>
+    <div><div class="section-title">Striver's A2Z DSA Sheet</div><div class="section-subtitle">455 problems · 19 topics · Embedded YouTube sessions</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Topic</th><th>Sessions</th><th>Problems</th><th>Playlist ID</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🗃️ Arrays</td><td>14</td><td>40</td><td><code>PLgUwDviBIf0rENwdL0nEH0uGom9no0nyB</code></td></tr>
+        <tr><td>🔢 Sorting</td><td>6</td><td>7</td><td><code>PLgUwDviBIf0pMFMWuuvDNF8KkFBfYB0Vn</code></td></tr>
+        <tr><td>🔎 Binary Search</td><td>32</td><td>24</td><td><code>PLgUwDviBIf0pMFMWuuvDNF8KkFBfYB0Vn</code></td></tr>
+        <tr><td>🔤 Strings</td><td>14</td><td>14</td><td><code>PLgUwDviBIf0pMFMWuuvDNF8KkFBfYB0Vn</code></td></tr>
+        <tr><td>🔗 Linked List</td><td>30</td><td>26</td><td><code>PLgUwDviBIf0r47RKH7zMRnFZwUs3n3nb0</code></td></tr>
+        <tr><td>🔄 Recursion & Backtracking</td><td>24</td><td>24</td><td><code>PLgUwDviBIf0rGlzIn_7nLputFGcHpMkXy</code></td></tr>
+        <tr><td>📚 Stack & Queue</td><td>30</td><td>24</td><td><code>PLgUwDviBIf0pOd5zvVVSzgpo6BaCpHT9c</code></td></tr>
+        <tr><td>🪟 Sliding Window</td><td>12</td><td>12</td><td><code>PLgUwDviBIf0q7vrFA_HEWcqRqMpCXzYAL</code></td></tr>
+        <tr><td>⛰️ Heaps</td><td>17</td><td>15</td><td><code>PLgUwDviBIf0pOd5zvVVSzgpo6BaCpHT9c</code></td></tr>
+        <tr><td>💰 Greedy</td><td>16</td><td>16</td><td><code>PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma</code></td></tr>
+        <tr><td>🌲 Binary Trees</td><td>40</td><td>28</td><td><code>PLgUwDviBIf0q8Hx4LOHdR4ZVHZ9tIfcI6</code></td></tr>
+        <tr><td>🌳 BST</td><td>20</td><td>15</td><td><code>PLgUwDviBIf0q8Hx4LOHdR4ZVHZ9tIfcI6</code></td></tr>
+        <tr><td>🕸️ Graphs</td><td>54</td><td>34</td><td><code>PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn</code></td></tr>
+        <tr><td>⚡ Dynamic Programming</td><td>56</td><td>55</td><td><code>PLgUwDviBIf0qUlt5H_kiVlerqHWhkZau2</code></td></tr>
+        <tr><td>🌐 Tries</td><td>7</td><td>7</td><td><code>PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp</code></td></tr>
+        <tr><td>🔢 Bit Manipulation</td><td>18</td><td>16</td><td><code>PLgUwDviBIf0rnqh8QsJaHyIX7KUiaPUv7</code></td></tr>
+        <tr><td>🧮 Maths</td><td>10</td><td>10</td><td><code>PLgUwDviBIf0pMFMWuuvDNF8KkFBfYB0Vn</code></td></tr>
+        <tr><td>#️⃣ Hashing</td><td>8</td><td>8</td><td><code>PLgUwDviBIf0pMFMWuuvDNF8KkFBfYB0Vn</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout b">
+    <div class="callout-icon">▶️</div>
+    <div class="callout-text"><strong>Embedded Video Player:</strong> Use <code>YouTube IFrame API</code>. Create <code>YT.Player</code> with the video ID. Listen to <code>onStateChange</code> — call <code>player.getCurrentTime() / player.getDuration()</code> every 10 seconds and upsert into <code>watch_sessions</code>. Auto-mark watched when percentage ≥ 90.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ INTERVIEW PREP ══ -->
+<div class="section" id="interview">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2)">🎙️</div>
+    <div><div class="section-title">Interview Prep Sections</div><div class="section-subtitle">CS Fundamentals structured as sessions — GFG/W3Schools linked</div></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="mini-card">
+      <h4>🌐 Computer Networks</h4>
+      <p>6 sessions, 80+ questions.<br>OSI Model → TCP/IP → HTTP/DNS → Security → Routing → Advanced</p>
+    </div>
+    <div class="mini-card">
+      <h4>💾 Operating Systems</h4>
+      <p>5 sessions, 70+ questions.<br>Processes → Scheduling → Memory → Deadlocks → File Systems</p>
+    </div>
+    <div class="mini-card">
+      <h4>🗄️ DBMS</h4>
+      <p>5 sessions, 60+ questions.<br>ER Model → SQL → Transactions → Indexing → NoSQL</p>
+    </div>
+    <div class="mini-card">
+      <h4>🏗️ System Design</h4>
+      <p>8 sessions. Design: URL Shortener, WhatsApp, Netflix, Uber, Twitter, LeetCode, Payments</p>
+    </div>
+    <div class="mini-card">
+      <h4>🧩 OOP & LLD</h4>
+      <p>4 sessions. SOLID principles, Design Patterns, LLD: Parking Lot, Library, Chess Game</p>
+    </div>
+    <div class="mini-card">
+      <h4>🎯 Aptitude & HR</h4>
+      <p>Quantitative + Logical MCQs powered by Claude API. HR questions with STAR method templates.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Per-Question UI (each interview question)</h3>
+    <p>Each question row shows:</p>
+    <ul>
+      <li>Status button cycling: <span class="tag tag-r">unseen</span> → <span class="tag tag-o">read</span> → <span class="tag tag-y">understood</span> → <span class="tag tag-g">can explain</span></li>
+      <li>Confidence stars (1–5)</li>
+      <li>"Read on GFG →" direct link to the relevant GFG article</li>
+      <li>"Read on W3Schools →" for web/SQL topics</li>
+      <li>"🤖 AI Explain" → Claude explains with real-world examples</li>
+      <li>"📝 Quick Note" → inline note that saves to DB</li>
+      <li>Revision due indicator 📅</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ GAMIFICATION ══ -->
+<div class="section" id="gamification">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.2)">🏆</div>
+    <div><div class="section-title">XP, Streaks & Gamification</div><div class="section-subtitle">LeetCode-style engagement that keeps students coming back</div></div>
+  </div>
+
+  <div class="card">
+    <h3>⚡ XP System</h3>
+    <div class="xp-grid">
+      <div class="xp-item"><span class="xp-action">Watch full session</span><span class="xp-value">+50 XP</span></div>
+      <div class="xp-item"><span class="xp-action">Mark problem solved</span><span class="xp-value">+30 XP</span></div>
+      <div class="xp-item"><span class="xp-action">Mark problem revised</span><span class="xp-value">+15 XP</span></div>
+      <div class="xp-item"><span class="xp-action">Interview Q understood</span><span class="xp-value">+20 XP</span></div>
+      <div class="xp-item"><span class="xp-action">Upload notes</span><span class="xp-value">+10 XP</span></div>
+      <div class="xp-item"><span class="xp-action">7-day streak bonus</span><span class="xp-value">+200 XP</span></div>
+      <div class="xp-item"><span class="xp-action">30-day streak bonus</span><span class="xp-value">+1000 XP</span></div>
+      <div class="xp-item"><span class="xp-action">Use hint (deducts)</span><span class="xp-value">-10 XP</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Level System</h3>
+    <div class="card-grid">
+      <div class="mini-card"><h4>Level 1 — Rookie</h4><p>0 – 500 XP. Just getting started.</p></div>
+      <div class="mini-card"><h4>Level 2 — Coder</h4><p>500 – 1,500 XP. Building momentum.</p></div>
+      <div class="mini-card"><h4>Level 3 — Problem Solver</h4><p>1,500 – 3,500 XP. Consistently grinding.</p></div>
+      <div class="mini-card"><h4>Level 4 — Algo Wizard</h4><p>3,500 – 7,000 XP. Patterns clicking.</p></div>
+      <div class="mini-card"><h4>Level 5 — DSA Ninja</h4><p>7,000 – 12,000 XP. Ready for interviews.</p></div>
+      <div class="mini-card"><h4>Level 6 — Interview God</h4><p>12,000+ XP. Crack any FAANG round.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏅 Badges</h3>
+    <div class="badge-grid">
+      <div class="badge-item"><div class="badge-emoji">🌟</div><div><div class="badge-name">First Blood</div><div class="badge-desc">Solve your first problem</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">🔥</div><div><div class="badge-name">On Fire</div><div class="badge-desc">7-day streak</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">❄️</div><div><div class="badge-name">Ice Cold</div><div class="badge-desc">30-day streak</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">⚡</div><div><div class="badge-name">Speed Demon</div><div class="badge-desc">10 problems in one day</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">🏆</div><div><div class="badge-name">Array Master</div><div class="badge-desc">Complete all array problems</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">🧠</div><div><div class="badge-name">DP God</div><div class="badge-desc">Complete all DP problems</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">👁️</div><div><div class="badge-name">Observer</div><div class="badge-desc">Watch 50 sessions</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">📝</div><div><div class="badge-name">Note Taker</div><div class="badge-desc">Upload 10+ notes</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">🎯</div><div><div class="badge-name">Perfect Week</div><div class="badge-desc">Hit daily goal 7 days straight</div></div></div>
+      <div class="badge-item"><div class="badge-emoji">💎</div><div><div class="badge-name">Diamond Coder</div><div class="badge-desc">455/455 problems solved</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔥 Streak Rules</h3>
+    <ul>
+      <li>Streak increments if user does <strong>any one</strong> of: solve ≥1 problem, watch ≥15 min video, mark ≥3 interview questions, or add/edit notes</li>
+      <li><strong>Streak Freeze</strong> — max 2 per month. Spend one to skip a day without breaking streak (like Duolingo)</li>
+      <li><strong>Grace Period</strong> — if you miss by &lt;2 hours past midnight, still counts</li>
+      <li><strong>Streak Warning</strong> — Red pulsing banner at top of app when &lt;2 hours remain</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ EXTRA FEATURES ══ -->
+<div class="section" id="features">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2)">✨</div>
+    <div><div class="section-title">10 Power Features</div><div class="section-subtitle">What makes this platform unforgettable</div></div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-icon">🗓️</div>
+      <div class="fc-title">Smart Study Planner</div>
+      <div class="fc-desc">User sets interview date. App auto-generates day-by-day plan to finish on time. Adjusts dynamically if you fall behind.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🏁</div>
+      <div class="fc-title">Coding Round Simulator</div>
+      <div class="fc-desc">Full-screen timed environment. Random N problems. No hints. Timer. At end: score + optimal solutions. "How you'd do in real Google round."</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🎙️</div>
+      <div class="fc-title">Mock Interview Mode</div>
+      <div class="fc-desc">Claude asks questions, user types approach. Claude evaluates: "Correct. But time complexity?" Voice mode via browser speech-to-text.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">💡</div>
+      <div class="fc-title">3-Level Hint System</div>
+      <div class="fc-desc">Hint 1: data structure. Hint 2: approach. Hint 3: key insight. Costs XP to reveal. Powered by Claude API. No full spoilers.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">📊</div>
+      <div class="fc-title">Weekly Report Card</div>
+      <div class="fc-desc">Every Sunday: problems solved, videos watched, streak, vs last week. Strongest topic + weakest. "Next week focus: Graphs."</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🤝</div>
+      <div class="fc-title">Accountability Partner</div>
+      <div class="fc-desc">Invite a friend via email. Compare streaks. "Challenge your friend — who solves more this week?" Peer motivation messages.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🧠</div>
+      <div class="fc-title">AI-Powered Insights</div>
+      <div class="fc-desc">"You forget DP after 5 days — schedule more reviews." "You're strongest in Arrays, weakest in Graphs. Focus 70% on Graphs."</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🔖</div>
+      <div class="fc-title">Flags & Bookmarks</div>
+      <div class="fc-desc">"Flag for review" for tricky problems. "Bookmark" for revisit. Separate filtered views for flagged/bookmarked items.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">📱</div>
+      <div class="fc-title">Offline-Ready PWA</div>
+      <div class="fc-desc">Service worker caches app shell + notes. Works without internet (except video). Install to home screen like a native app.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">🔔</div>
+      <div class="fc-title">Smart Notifications</div>
+      <div class="fc-desc">Browser notifications: "Streak ends in 2 hours!" "3 problems due for revision." "You haven't practiced in 24 hours."</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ SQL ══ -->
+<div class="section" id="schema-sql">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2)">🗄️</div>
+    <div><div class="section-title">SQL Snippets</div><div class="section-subtitle">Copy-paste into Supabase SQL editor</div></div>
+  </div>
+
+  <pre><span class="cmt">-- Core tables for MVP. Run in Supabase SQL editor.</span>
+
+<span class="kw">CREATE TABLE</span> profiles (
+  id <span class="fn">UUID PRIMARY KEY</span> <span class="kw">REFERENCES</span> auth.users(id),
+  username <span class="fn">TEXT UNIQUE</span>,
+  full_name <span class="fn">TEXT</span>,
+  target_company <span class="fn">TEXT</span>,
+  daily_goal_minutes <span class="fn">INT DEFAULT</span> <span class="num">60</span>,
+  current_streak <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  longest_streak <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  last_active_date <span class="fn">DATE</span>,
+  xp_points <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  level <span class="fn">INT DEFAULT</span> <span class="num">1</span>,
+  created_at <span class="fn">TIMESTAMPTZ DEFAULT NOW()</span>
+);
+
+<span class="kw">CREATE TABLE</span> dsa_progress (
+  id <span class="fn">UUID PRIMARY KEY DEFAULT gen_random_uuid()</span>,
+  user_id <span class="fn">UUID REFERENCES</span> profiles(id) <span class="kw">ON DELETE CASCADE</span>,
+  section_id <span class="fn">TEXT NOT NULL</span>,
+  problem_name <span class="fn">TEXT NOT NULL</span>,
+  status <span class="fn">TEXT DEFAULT</span> <span class="str">'unseen'</span>,
+  confidence <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  solved_at <span class="fn">TIMESTAMPTZ</span>,
+  attempt_count <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  <span class="kw">UNIQUE</span>(user_id, section_id, problem_name)
+);
+
+<span class="kw">CREATE TABLE</span> watch_sessions (
+  id <span class="fn">UUID PRIMARY KEY DEFAULT gen_random_uuid()</span>,
+  user_id <span class="fn">UUID REFERENCES</span> profiles(id) <span class="kw">ON DELETE CASCADE</span>,
+  section_id <span class="fn">TEXT NOT NULL</span>,
+  video_id <span class="fn">TEXT NOT NULL</span>,
+  video_title <span class="fn">TEXT</span>,
+  watched <span class="fn">BOOLEAN DEFAULT FALSE</span>,
+  watch_percentage <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  watched_at <span class="fn">TIMESTAMPTZ</span>,
+  <span class="kw">UNIQUE</span>(user_id, section_id, video_id)
+);
+
+<span class="kw">CREATE TABLE</span> notes (
+  id <span class="fn">UUID PRIMARY KEY DEFAULT gen_random_uuid()</span>,
+  user_id <span class="fn">UUID REFERENCES</span> profiles(id) <span class="kw">ON DELETE CASCADE</span>,
+  section_id <span class="fn">TEXT</span>,
+  problem_name <span class="fn">TEXT</span>,
+  note_type <span class="fn">TEXT DEFAULT</span> <span class="str">'text'</span>,
+  title <span class="fn">TEXT NOT NULL</span>,
+  content <span class="fn">TEXT</span>,
+  file_url <span class="fn">TEXT</span>,
+  file_name <span class="fn">TEXT</span>,
+  tags <span class="fn">TEXT[]</span>,
+  is_pinned <span class="fn">BOOLEAN DEFAULT FALSE</span>,
+  created_at <span class="fn">TIMESTAMPTZ DEFAULT NOW()</span>
+);
+
+<span class="kw">CREATE TABLE</span> streak_log (
+  id <span class="fn">UUID PRIMARY KEY DEFAULT gen_random_uuid()</span>,
+  user_id <span class="fn">UUID REFERENCES</span> profiles(id) <span class="kw">ON DELETE CASCADE</span>,
+  date <span class="fn">DATE NOT NULL</span>,
+  problems_solved <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  videos_watched <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  xp_earned <span class="fn">INT DEFAULT</span> <span class="num">0</span>,
+  <span class="kw">UNIQUE</span>(user_id, date)
+);
+
+<span class="cmt">-- Enable Row Level Security on all tables</span>
+<span class="kw">ALTER TABLE</span> profiles <span class="fn">ENABLE ROW LEVEL SECURITY</span>;
+<span class="kw">ALTER TABLE</span> dsa_progress <span class="fn">ENABLE ROW LEVEL SECURITY</span>;
+<span class="kw">ALTER TABLE</span> watch_sessions <span class="fn">ENABLE ROW LEVEL SECURITY</span>;
+<span class="kw">ALTER TABLE</span> notes <span class="fn">ENABLE ROW LEVEL SECURITY</span>;
+<span class="kw">ALTER TABLE</span> streak_log <span class="fn">ENABLE ROW LEVEL SECURITY</span>;
+
+<span class="cmt">-- RLS: users only see their own data</span>
+<span class="kw">CREATE POLICY</span> <span class="str">"own_profile"</span> <span class="kw">ON</span> profiles
+  <span class="kw">USING</span> (auth.uid() = id) <span class="kw">WITH CHECK</span> (auth.uid() = id);
+<span class="cmt">-- Repeat for each table: USING (auth.uid() = user_id)</span></pre>
+</div>
+
+<hr class="divider">
+
+<!-- ══ BUILD PHASES ══ -->
+<div class="section" id="phases">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2)">🚀</div>
+    <div><div class="section-title">Build Phases</div><div class="section-subtitle">What to ship first, what comes later</div></div>
+  </div>
+
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-badge ph1">Phase 1 — Ship First</div>
+      <h4>Foundation</h4>
+      <ul>
+        <li>Supabase setup + tables</li>
+        <li>Auth + onboarding wizard</li>
+        <li>Dashboard + streak</li>
+        <li>DSA Sheet with video player</li>
+        <li>Problem checkboxes → DB</li>
+        <li>Motivation quote display</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge ph2">Phase 2 — Core Learning</div>
+      <h4>Study Tools</h4>
+      <ul>
+        <li>Notes (text + file upload)</li>
+        <li>AI explanation (Claude)</li>
+        <li>Interview prep sections</li>
+        <li>Watch % auto-saving</li>
+        <li>Heatmap calendar</li>
+        <li>LeetCode/GFG links</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge ph3">Phase 3 — Engagement</div>
+      <h4>Gamification</h4>
+      <ul>
+        <li>XP + leveling system</li>
+        <li>Badges + notifications</li>
+        <li>Spaced repetition</li>
+        <li>Daily goals + rings</li>
+        <li>Streak freeze mechanic</li>
+        <li>Weekly report card</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-badge ph4">Phase 4 — Advanced</div>
+      <h4>Power Features</h4>
+      <ul>
+        <li>Mock interview mode</li>
+        <li>Study planner</li>
+        <li>Coding round simulator</li>
+        <li>Accountability partner</li>
+        <li>AI insights engine</li>
+        <li>PWA + offline mode</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout o" style="margin-top:20px">
+    <div class="callout-icon">🎯</div>
+    <div class="callout-text"><strong>Claude Prompt Template for each component:</strong><br>
+    "You are building [COMPONENT] for a DSA prep platform. Tech: Vanilla JS, Supabase (<code>window.supabase</code>), YouTube IFrame API, Claude API. Design: dark theme (#06060a bg, #e8ff5a accent, Space Grotesk font). Current user: <code>window.currentUser</code>. Saves to table: [TABLE]. Show skeleton loader. Handle errors with toast. Mobile-first. Return complete HTML/CSS/JS in a single section tag."</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══ CHECKLIST ══ -->
+<div class="section" id="checklist">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2)">✅</div>
+    <div><div class="section-title">MVP Checklist</div><div class="section-subtitle">Definition of done — Phase 1 + 2</div></div>
+  </div>
+
+  <ul class="checklist">
+    <li>User can register & log in</li>
+    <li>Onboarding wizard completes</li>
+    <li>Dashboard shows streak + XP</li>
+    <li>Daily motivation quote displays</li>
+    <li>DSA Sheet loads 19 topics</li>
+    <li>YouTube plays embedded (no redirect)</li>
+    <li>Watch % saves to Supabase</li>
+    <li>Mark as Watched works</li>
+    <li>Problem checkboxes persist in DB</li>
+    <li>Confidence stars save</li>
+    <li>Notes (text) save and load</li>
+    <li>File upload to Supabase Storage</li>
+    <li>Heatmap calendar renders</li>
+    <li>Streak increments daily</li>
+    <li>XP earned on actions</li>
+    <li>Badge notifications show</li>
+    <li>Interview prep questions load</li>
+    <li>Question status saves to DB</li>
+    <li>AI explanation modal works</li>
+    <li>LeetCode / GFG links open</li>
+    <li>Revision mode works (SM-2)</li>
+    <li>Mobile responsive layout</li>
+  </ul>
+
+  <div class="callout g" style="margin-top:24px">
+    <div class="callout-icon">🎓</div>
+    <div class="callout-text">
+      <strong>Final Goal:</strong> A student who uses this app for 90 days consistently should be able to crack any DSA coding round at Google, Amazon, or any product startup. They'll have watched all Striver's sessions, solved 300+ problems, answered 150+ interview questions, and maintained notes they can revise the night before the interview. <strong>That's the north star.</strong>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+// Highlight active nav on scroll
+const sections = ['stack','schema','pages','dsa','interview','gamification','features','schema-sql','phases','checklist'];
+const navBtns = document.querySelectorAll('.nav-btn');
+window.addEventListener('scroll', () => {
+  let current = 0;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 120) current = i;
+  });
+  navBtns.forEach((b,i) => b.classList.toggle('active', i === current));
+});
+</script>
+</body>
+</html>
